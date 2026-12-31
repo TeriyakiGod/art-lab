@@ -4,8 +4,8 @@ A public, first-person 3D museum for the art made in Art Lab. Guests walk throug
 that the computer generates from the collection: add a piece in the lab and the museum grows a
 wall, a room or a whole wing to hold it. Later, guests see each other walking around.
 
-Working name: **Museum**. It takes over **`art.kacperochnik.eu`** (public, no Cloudflare Access),
-and the lab moves to **`lab.art.kacperochnik.eu`** (still behind Access). See §12 for the move.
+Working name: **Museum**. It takes over **`art.akdag-ochnik.eu`** (public, no Cloudflare Access),
+and the lab moves to **`lab.art.akdag-ochnik.eu`** (still behind Access). See §12 for the move.
 
 ---
 
@@ -214,7 +214,7 @@ This keeps memory flat however large the collection gets.
 - **Focus (`E` / tap)**: the camera glides to a good viewing spot, the cursor is released,
   and a side panel shows title, statement, seed, params and palette. Buttons: Re-roll, Show original,
   Fullscreen, Copy link.
-- **Deep links**: `museum.kacperochnik.eu/#/w/<exhibitId>` spawns you in front of that work.
+- **Deep links**: `museum.akdag-ochnik.eu/#/w/<exhibitId>` spawns you in front of that work.
 - **Map (`M`)**: a minimal top-down map from the floor plan with a "you are here" marker.
 - **Accessibility**: a "glide mode" that moves you from work to work with arrow keys (no free
   movement needed), reduced motion, subtitles for audio, adjustable look speed, and a plain 2D
@@ -347,7 +347,7 @@ can be changed.
 
 | Phase | What ships | Done when |
 |---|---|---|
-| **0. Groundwork** | Lab moved to `lab.art.kacperochnik.eu` (§12); `exhibits` table; Exhibit button and wing picker in the lab's gallery; public image upload; `museum/` workspace and public Worker on `art.kacperochnik.eu` with a manifest API; split deploy jobs | The manifest URL lists exhibited works publicly; the lab works at its new address, still private |
+| **0. Groundwork** | Lab moved to `lab.art.akdag-ochnik.eu` (§12); `exhibits` table; Exhibit button and wing picker in the lab's gallery; public image upload; `museum/` workspace and public Worker on `art.akdag-ochnik.eu` with a manifest API; split deploy jobs | The manifest URL lists exhibited works publicly; the lab works at its new address, still private |
 | **1. Walkable museum** | Generator (wall and reserved floor slots) + stability tests; floor plan → 3D (gallery, atrium, corridor); display registry with `WallArt`; Rapier controller; desktop controls; labels; focus mode; deep links | You can walk through every exhibited work in a plain-looking building |
 | **2. Look and feel** | Handcrafted two-level atrium (water wall into a reflecting pool, floating stair, balconies, skylight); wings on both levels; procedural plants, trees and ivy; benches you can sit on; procedural materials; skylight shadows, room lights, ambient occlusion, bloom; generated water sound; quality setting | It looks like the brief in §2 |
 | **3. Live art and scale** | Live sketch runner (the lab's sandbox streams frames as ImageBitmaps), re-roll with shareable seed links, art and rooms drawn only near the visitor, texture freeing, quality settings. Series and mirror rooms postponed: mirrors re-render the scene, which weaker laptops can't afford | 100+ works stay smooth; animated works move |
@@ -367,7 +367,7 @@ Settled 2026-10-31:
 | Question | Decision |
 |---|---|
 | Repo | Same repo as the lab; `museum/` is an npm workspace with its own deploy job |
-| Domains | Museum at `art.kacperochnik.eu` (public); lab moves to `lab.art.kacperochnik.eu` (Access) |
+| Domains | Museum at `art.akdag-ochnik.eu` (public); lab moves to `lab.art.akdag-ochnik.eu` (Access) |
 | What an exhibit is | One chosen output (fixed seed and params); guests can still re-roll |
 | Sketch code | Sent to guests for live art, with a per-work `live` switch (on by default; off = image only) |
 | Wings | A tag you pick when exhibiting |
@@ -377,7 +377,7 @@ Settled 2026-10-31:
 
 Still open: the museum's name (phase 2), and whether touch controls move up to phase 1.
 
-### Moving the lab to `lab.art.kacperochnik.eu`
+### Moving the lab to `lab.art.akdag-ochnik.eu`
 
 Things this touches, and the order that avoids the museum ever being stuck behind Access or the
 lab ever being public:
@@ -387,19 +387,19 @@ lab ever being public:
    it finish syncing (no pending edits) before the move. Sketches, outputs, palettes and lesson
    progress come back from D1 at the new address; only small UI preferences (pane widths, chosen
    model) reset.
-2. **Access**: edit the existing Access application and **add** `lab.art.kacperochnik.eu` as a
+2. **Access**: edit the existing Access application and **add** `lab.art.akdag-ochnik.eu` as a
    second hostname. Editing (not recreating) keeps the AUD tag, so `ACCESS_AUD` stays the same.
-3. **Deploy the lab** with `routes` changed to `lab.art.kacperochnik.eu` (custom domain). A Workers
+3. **Deploy the lab** with `routes` changed to `lab.art.akdag-ochnik.eu` (custom domain). A Workers
    custom domain gets its own certificate automatically, so the two-level subdomain works without
    Advanced Certificate Manager (Universal SSL alone wouldn't cover it). Wrangler deploys custom
-   domains with `replace_state`, so this also detaches `art.kacperochnik.eu` from the `art-lab`
+   domains with `replace_state`, so this also detaches `art.akdag-ochnik.eu` from the `art-lab`
    Worker.
-4. **Keep `art.kacperochnik.eu` in Access while the museum is being built**, so early museum
+4. **Keep `art.akdag-ochnik.eu` in Access while the museum is being built**, so early museum
    deploys stay private. Remove it from the Access application only when the museum is ready to
    open.
-5. **Deploy the museum** with its custom domain `art.kacperochnik.eu`.
+5. **Deploy the museum** with its custom domain `art.akdag-ochnik.eu`.
 6. **Old service worker**: browsers that installed the lab as a PWA still have its service worker
-   for `art.kacperochnik.eu`, which would keep showing the cached lab. The museum must serve a
+   for `art.akdag-ochnik.eu`, which would keep showing the cached lab. The museum must serve a
    service worker at the same path (`/sw.js`) that replaces it (vite-plugin-pwa's
    `selfDestroying` option for the first release, or the museum's own worker). Reinstall the lab
    PWA from the new address on phones.

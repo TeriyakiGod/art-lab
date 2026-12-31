@@ -1,6 +1,6 @@
 name: Deploy museum
 
-# The public museum (museum/) at art.kacperochnik.eu. It reads the lab's D1 database and R2 bucket,
+# The public museum (museum/) at art.akdag-ochnik.eu. It reads the lab's D1 database and R2 bucket,
 # which the lab workflow creates and migrates.
 on:
   push:

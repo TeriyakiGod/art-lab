@@ -43,11 +43,11 @@ npx wrangler r2 bucket create art-lab-outputs
 npm run db:migrate:remote
 ```
 
-1. In Zero Trust → Access → Applications, add a self-hosted app for `lab.art.kacperochnik.eu`
+1. In Zero Trust → Access → Applications, add a self-hosted app for `lab.art.akdag-ochnik.eu`
    with a policy allowing your email. Copy its **Application Audience (AUD) tag** into
    `ACCESS_AUD` in `wrangler.jsonc`.
 2. AI Gateway: `AI_GATEWAY_ID` is `default`, which Cloudflare creates on the first request (logs, costs, caching, rate limits under AI → AI Gateway). Use another id to point at a gateway you made yourself.
-3. `npm run deploy`. The custom domain route creates the DNS record and a certificate for `lab.art.kacperochnik.eu` (Universal SSL alone doesn't cover two-level subdomains; the custom domain gets its own). The public museum lives at `art.kacperochnik.eu`; see [docs/museum-plan.md](docs/museum-plan.md).
+3. `npm run deploy`. The custom domain route creates the DNS record and a certificate for `lab.art.akdag-ochnik.eu` (Universal SSL alone doesn't cover two-level subdomains; the custom domain gets its own). The public museum lives at `art.akdag-ochnik.eu`; see [docs/museum-plan.md](docs/museum-plan.md).
 
 ## Deploying from GitHub
 
@@ -60,7 +60,7 @@ Repository settings → Secrets and variables → Actions:
 
 | Name | Kind | Value |
 |---|---|---|
-| `CLOUDFLARE_API_TOKEN` | secret | Account API token from the **Edit Cloudflare Workers** template, plus **Account → D1 → Edit**, scoped to your account and the `kacperochnik.eu` zone |
+| `CLOUDFLARE_API_TOKEN` | secret | Account API token from the **Edit Cloudflare Workers** template, plus **Account → D1 → Edit**, scoped to your account and the `akdag-ochnik.eu` zone |
 | `CLOUDFLARE_ACCOUNT_ID` | secret | Your account id |
 | `ACCESS_AUD` | variable | The Access application's AUD tag (step 1 above) |
 
@@ -100,7 +100,7 @@ is bundled unmodified and only loaded into p5 sketches.
 
 ## The museum
 
-`museum/` is the public 3D museum at `art.kacperochnik.eu`, a second Worker in an npm workspace
+`museum/` is the public 3D museum at `art.akdag-ochnik.eu`, a second Worker in an npm workspace
 (plan: [docs/museum-plan.md](docs/museum-plan.md)). In the lab's **Gallery**, press **exhibit** on
 an output to show it there; the lab writes WebP copies under the bucket's public `museum/` prefix,
 and the museum Worker only ever reads exhibits and that prefix.
@@ -116,7 +116,7 @@ so every browser builds the same museum); the museum renders it with React Three
 `WebGPURenderer` (WebGL2 fallback) and walks you through it with Rapier's character controller.
 
 `.github/workflows/deploy-museum.yml` deploys it when `museum/` or `shared/` changes. Until the museum
-opens, keep `art.kacperochnik.eu` in the Access app so it stays private.
+opens, keep `art.akdag-ochnik.eu` in the Access app so it stays private.
 
 ## Known limits (Phase 1)
 
