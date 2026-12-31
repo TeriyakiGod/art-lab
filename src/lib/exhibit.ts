@@ -38,4 +38,4 @@ export const updateCollection = (id: string, patch: { name?: string; color?: str
 export const deleteCollection = (id: string) => api<{ moved: number }>(`/collections/${id}`, { method: "DELETE" });
 
 /** The public museum, where exhibits are shown. */
-export const MUSEUM_URL = "https://art.kacperochnik.eu";
+export const MUSEUM_URL = "https://art.akdag-ochnik.eu";
